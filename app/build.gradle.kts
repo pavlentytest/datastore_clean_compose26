@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -9,6 +11,16 @@ android {
         version = release(36) {
             minorApiLevel = 1
         }
+    }
+
+    sourceSets {
+        val main by getting
+        val debug by getting
+        val release by getting
+
+        main.kotlin.srcDirs("build/generated/ksp/main/kotlin")
+        debug.kotlin.srcDirs("build/generated/ksp/debug/kotlin")
+        release.kotlin.srcDirs("build/generated/ksp/release/kotlin")
     }
 
     defaultConfig {
@@ -58,4 +70,11 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.0")
     implementation("androidx.datastore:datastore-preferences:1.2.1")
+
+    // Hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    // androidx.hilt
+    implementation(libs.androidx.hilt.navigation.compose)
 }

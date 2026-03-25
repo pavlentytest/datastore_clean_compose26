@@ -15,19 +15,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.myapplication.domain.model.SettingType
 import com.example.myapplication.MyApp
+import com.example.myapplication.domain.model.SettingType
 import com.example.myapplication.presentation.viewmodel.SettingsViewModel
 
-@Composable
-fun SettingScreen() {
 
-    val viewModel: SettingsViewModel = viewModel(
-        factory = (LocalContext.current.applicationContext as MyApp)
-            .settingsViewModelFactory
-    )
+@Composable
+fun SettingScreen(
+    viewModel: SettingsViewModel = hiltViewModel()
+) {
 
     val currentType by viewModel.settingType.collectAsStateWithLifecycle()
     Log.d("RRR","CurrentType: ${currentType}")
